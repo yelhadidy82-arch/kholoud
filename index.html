@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no" />
+<title>A Little Question ❤️</title>
+
+<!-- Google Fonts: a romantic script for display type, a soft rounded sans for body/UI -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Ambient floating hearts live behind every screen, drawn on a full-viewport canvas -->
+  <canvas id="hearts-canvas"></canvas>
+
+  <!-- Sparkle layer, sits above the hearts but below the UI cards -->
+  <div id="sparkle-layer" aria-hidden="true"></div>
+
+  <!-- Music control, available on every screen -->
+  <button id="music-toggle" class="music-btn" aria-label="Toggle background music" title="Toggle music">
+    <span id="music-icon">♪</span>
+  </button>
+
+  <!-- ============ SCREEN 1 — WELCOME ============ -->
+  <section id="screen-welcome" class="screen active">
+    <div class="glass-card welcome-card">
+      <p class="eyebrow">for someone special</p>
+      <h1 id="typed-greeting" class="script-heading"><span id="typed-text"></span><span class="caret">|</span></h1>
+      <p id="welcome-subtitle" class="subtitle fade-in-text">I made something special just for you&hellip;</p>
+      <button id="skip-btn" class="glow-btn">Skip ✨</button>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 2 — THE PROPOSAL ============ -->
+  <section id="screen-proposal" class="screen">
+    <div class="glass-card proposal-card">
+      <h2 class="script-heading small">Will you go on a date with me? <span class="heart-pulse">❤️</span></h2>
+
+      <div id="button-arena" class="button-arena">
+        <button id="yes-btn" class="btn-yes">YES ❤️</button>
+        <button id="no-btn" class="btn-no">NO 💔</button>
+      </div>
+
+      <p id="cute-message" class="cute-message" aria-live="polite">&nbsp;</p>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 3 — SUCCESS + BOOKING ============ -->
+  <section id="screen-success" class="screen">
+    <div class="glass-card success-card">
+
+      <!-- Initial celebratory message, shown first -->
+      <div id="success-intro">
+        <h2 class="script-heading small">Yay!! ❤️<br/>I knew you'd say yes!</h2>
+      </div>
+
+      <!-- Booking flow, revealed right after the intro -->
+      <div id="booking-flow" class="booking-flow hidden">
+
+        <!-- Step A: calendar -->
+        <div id="step-calendar" class="booking-step">
+          <p class="step-label">Pick a day that feels right</p>
+          <div class="calendar" id="calendar">
+            <div class="calendar-header">
+              <button id="cal-prev" class="cal-nav" aria-label="Previous month">&#10094;</button>
+              <span id="cal-month-label" class="cal-month-label"></span>
+              <button id="cal-next" class="cal-nav" aria-label="Next month">&#10095;</button>
+            </div>
+            <div class="calendar-weekdays" id="cal-weekdays"></div>
+            <div class="calendar-grid" id="cal-grid"></div>
+          </div>
+        </div>
+
+        <!-- Step B: time -->
+        <div id="step-time" class="booking-step hidden">
+          <p class="step-label">What time suits you?</p>
+          <div class="time-grid" id="time-grid"></div>
+        </div>
+
+        <!-- Step C: confirm button -->
+        <div id="step-confirm" class="booking-step hidden">
+          <button id="confirm-btn" class="glow-btn">Confirm our date ❤️</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 4 — CONFIRMATION / CELEBRATION ============ -->
+  <section id="screen-final" class="screen">
+    <div class="glass-card final-card">
+      <h2 class="script-heading small">Our date is officially booked <span class="heart-pulse">❤️</span></h2>
+      <div class="booking-summary">
+        <p><span class="summary-icon">📅</span><span id="summary-date">--</span></p>
+        <p><span class="summary-icon">🕒</span><span id="summary-time">--</span></p>
+      </div>
+      <p class="subtitle">Counting down the days already&hellip;</p>
+    </div>
+  </section>
+
+  <!-- Confetti canvas, used only for the final celebration -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>

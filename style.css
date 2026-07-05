@@ -1,0 +1,427 @@
+/* =========================================================
+   DESIGN TOKENS
+   Palette: soft pink / white / red, romantic + modern
+   ========================================================= */
+:root {
+  --blush:      #ffeef2;   /* page background top   */
+  --blush-2:    #ffd9e2;   /* page background bottom */
+  --pink:       #ffb6c9;   /* mid accent              */
+  --rose:       #ff6f91;   /* primary interactive     */
+  --red:        #e6294f;   /* strong accent / CTA     */
+  --deep:       #7a1330;   /* deep maroon text        */
+  --white:      #fffbfc;   /* card / text on dark     */
+  --glass-bg:   rgba(255, 255, 255, 0.38);
+  --glass-border: rgba(255, 255, 255, 0.65);
+
+  --font-script: 'Great Vibes', cursive;
+  --font-body:   'Quicksand', sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  font-family: var(--font-body);
+  color: var(--deep);
+  background: radial-gradient(ellipse at top, var(--blush) 0%, var(--blush-2) 60%, var(--pink) 100%);
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* =========================================================
+   BACKGROUND LAYERS — floating hearts canvas + sparkle layer
+   ========================================================= */
+#hearts-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+#sparkle-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sparkle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0%, var(--pink) 70%, transparent 100%);
+  opacity: 0.9;
+  animation: sparkle-fade 900ms ease-out forwards;
+}
+
+@keyframes sparkle-fade {
+  0%   { transform: scale(0.3); opacity: 1; }
+  70%  { transform: scale(1.2); opacity: 0.8; }
+  100% { transform: scale(0.2); opacity: 0; }
+}
+
+#confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* =========================================================
+   MUSIC TOGGLE
+   ========================================================= */
+.music-btn {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 20;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--red);
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(230, 41, 79, 0.25);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.music-btn:hover { transform: scale(1.08); }
+.music-btn.muted { color: #b8b0b3; }
+.music-btn.muted #music-icon::after { content: ''; }
+
+/* =========================================================
+   SCREENS — full-viewport stage, only one visible at a time
+   ========================================================= */
+.screen {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.96);
+  transition: opacity 650ms ease, transform 650ms ease, visibility 650ms;
+  pointer-events: none;
+}
+
+.screen.active {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+/* =========================================================
+   GLASSMORPHISM CARD
+   ========================================================= */
+.glass-card {
+  width: 100%;
+  max-width: 520px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 28px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 20px 60px rgba(122, 19, 48, 0.18), inset 0 1px 0 rgba(255,255,255,0.6);
+  padding: 48px 36px;
+  text-align: center;
+  position: relative;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 0.7rem;
+  color: var(--rose);
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+
+.script-heading {
+  font-family: var(--font-script);
+  font-size: 3rem;
+  line-height: 1.25;
+  color: var(--red);
+  margin: 0 0 14px;
+  text-shadow: 0 2px 18px rgba(230, 41, 79, 0.25);
+}
+.script-heading.small { font-size: 2.4rem; }
+
+.caret {
+  display: inline-block;
+  animation: blink 900ms steps(1) infinite;
+  color: var(--rose);
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+.subtitle {
+  font-size: 1.05rem;
+  color: var(--deep);
+  opacity: 0.85;
+  margin: 0 0 28px;
+}
+
+.fade-in-text {
+  opacity: 0;
+  animation: fadeInUp 900ms ease forwards;
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.heart-pulse {
+  display: inline-block;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.25); }
+}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+.glow-btn {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+  color: var(--white);
+  background: linear-gradient(135deg, var(--rose), var(--red));
+  border: none;
+  padding: 15px 38px;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 0 18px rgba(230, 41, 79, 0.55), 0 8px 24px rgba(230, 41, 79, 0.3);
+  animation: glow-pulse 2.2s ease-in-out infinite;
+  transition: transform 200ms ease;
+}
+.glow-btn:hover { transform: translateY(-2px) scale(1.04); }
+.glow-btn:active { transform: translateY(0) scale(0.98); }
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 12px rgba(230, 41, 79, 0.45), 0 8px 24px rgba(230,41,79,0.3); }
+  50%      { box-shadow: 0 0 28px rgba(230, 41, 79, 0.75), 0 8px 28px rgba(230,41,79,0.4); }
+}
+
+/* Proposal buttons arena */
+.button-arena {
+  position: relative;
+  height: 220px;
+  margin-top: 10px;
+}
+
+.btn-yes {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--white);
+  background: linear-gradient(135deg, #ff8fa3, var(--red));
+  border: none;
+  padding: 18px 42px;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 0 22px rgba(230, 41, 79, 0.6), 0 10px 28px rgba(230, 41, 79, 0.35);
+  animation: glow-pulse 2.2s ease-in-out infinite;
+  z-index: 3;
+  transition: transform 150ms ease;
+}
+.btn-yes:hover { transform: translate(-50%, -50%) scale(1.06); }
+
+.btn-no {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 70px);
+  transform: translate(-50%, -50%);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--deep);
+  background: rgba(255, 255, 255, 0.7);
+  border: 2px solid var(--pink);
+  padding: 14px 30px;
+  border-radius: 50px;
+  cursor: pointer;
+  z-index: 2;
+  transition: top 380ms cubic-bezier(.34,1.56,.64,1), left 380ms cubic-bezier(.34,1.56,.64,1), transform 380ms cubic-bezier(.34,1.56,.64,1);
+}
+
+.cute-message {
+  min-height: 24px;
+  margin-top: 18px;
+  font-weight: 600;
+  color: var(--rose);
+  font-size: 0.95rem;
+}
+
+/* =========================================================
+   BOOKING FLOW — calendar + time picker
+   ========================================================= */
+.hidden { display: none !important; }
+
+.booking-flow { margin-top: 22px; }
+
+.step-label {
+  font-weight: 600;
+  color: var(--deep);
+  margin: 0 0 14px;
+}
+
+.calendar {
+  background: rgba(255,255,255,0.55);
+  border-radius: 20px;
+  padding: 18px;
+  border: 1px solid var(--glass-border);
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-weight: 700;
+  color: var(--red);
+}
+
+.cal-nav {
+  background: none;
+  border: none;
+  font-size: 1rem;
+  color: var(--rose);
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 50%;
+  transition: background 150ms ease;
+}
+.cal-nav:hover { background: rgba(255, 111, 145, 0.15); }
+
+.cal-month-label { font-family: var(--font-body); }
+
+.calendar-weekdays,
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.calendar-weekdays span {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--rose);
+  opacity: 0.8;
+}
+
+.cal-day {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--deep);
+  background: transparent;
+  border: none;
+  transition: background 150ms ease, transform 150ms ease, color 150ms ease;
+}
+.cal-day:hover:not(.disabled):not(.empty) {
+  background: rgba(255, 111, 145, 0.25);
+  transform: scale(1.08);
+}
+.cal-day.disabled { opacity: 0.28; cursor: not-allowed; }
+.cal-day.empty { visibility: hidden; cursor: default; }
+.cal-day.selected {
+  background: linear-gradient(135deg, var(--rose), var(--red));
+  color: var(--white);
+  box-shadow: 0 4px 14px rgba(230,41,79,0.4);
+}
+
+.time-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.time-slot {
+  padding: 13px 10px;
+  border-radius: 14px;
+  border: 2px solid var(--pink);
+  background: rgba(255,255,255,0.6);
+  color: var(--deep);
+  font-family: var(--font-body);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 180ms ease;
+}
+.time-slot:hover { border-color: var(--red); transform: translateY(-2px); }
+.time-slot.selected {
+  background: linear-gradient(135deg, var(--rose), var(--red));
+  color: var(--white);
+  border-color: var(--red);
+}
+
+.booking-step {
+  margin-bottom: 20px;
+  animation: fadeInUp 500ms ease;
+}
+
+/* =========================================================
+   FINAL SCREEN
+   ========================================================= */
+.booking-summary {
+  background: rgba(255,255,255,0.5);
+  border-radius: 18px;
+  padding: 18px 20px;
+  margin: 18px 0;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.booking-summary p { margin: 8px 0; }
+.summary-icon { margin-right: 10px; }
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 480px) {
+  .glass-card { padding: 36px 22px; border-radius: 22px; }
+  .script-heading { font-size: 2.3rem; }
+  .script-heading.small { font-size: 1.9rem; }
+  .button-arena { height: 200px; }
+  .btn-yes { padding: 15px 32px; font-size: 1rem; }
+  .btn-no { padding: 12px 24px; font-size: 0.9rem; }
+  .time-grid { grid-template-columns: repeat(2, 1fr); }
+  .music-btn { top: 12px; right: 12px; width: 42px; height: 42px; }
+}
